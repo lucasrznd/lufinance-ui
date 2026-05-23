@@ -44,3 +44,4 @@ export const expenseStorageSchema = z.array(
 )
 
 export type ExpenseFormValues = z.input<typeof expenseFormSchema>
+export type ExpenseFormOutput = z.output<typeof expenseFormSchema>

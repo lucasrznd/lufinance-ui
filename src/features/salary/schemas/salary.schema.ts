@@ -14,3 +14,4 @@ export const salaryStorageSchema = z.object({
 })
 
 export type SalaryFormValues = z.input<typeof salarySchema>
+export type SalaryFormOutput = z.output<typeof salarySchema>

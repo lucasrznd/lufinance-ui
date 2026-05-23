@@ -1,7 +1,6 @@
 import { Receipt } from "lucide-react"
 import { formatCurrency } from "@/shared/utils/currency"
 import { useMonth } from "@/shared/context/MonthContext"
-import { Badge } from "@/components/ui/badge"
 import {
   Table,
   TableBody,
@@ -13,7 +12,6 @@ import { Separator } from "@/components/ui/separator"
 import { ExpenseCard } from "./ExpenseCard"
 import { ExpenseForm } from "./ExpenseForm"
 import { useExpenses } from "../hooks/useExpenses"
-import type { ExpenseCategory, ExpenseType } from "../types/expense.type"
 
 export function ExpenseList() {
   const { month, year } = useMonth()

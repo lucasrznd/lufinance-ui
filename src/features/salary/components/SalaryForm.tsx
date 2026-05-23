@@ -22,7 +22,11 @@ import {
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatCurrency } from "@/shared/utils/currency"
-import { salarySchema, type SalaryFormValues } from "../schemas/salary.schema"
+import {
+  salarySchema,
+  type SalaryFormOutput,
+  type SalaryFormValues,
+} from "../schemas/salary.schema"
 import { useSalary } from "../hooks/useSalary"
 import { useState } from "react"
 
@@ -30,13 +34,13 @@ export function SalaryForm() {
   const { salary, saveSalary } = useSalary()
   const [open, setOpen] = useState(false)
 
-  const form = useForm<SalaryFormValues>({
+  const form = useForm<SalaryFormValues, unknown, SalaryFormOutput>({
     resolver: zodResolver(salarySchema),
     defaultValues: { amount: salary ? String(salary.amount) : "" },
   })
 
-  function onSubmit(data: SalaryFormValues) {
-    saveSalary(data.amount as unknown as number)
+  function onSubmit(data: SalaryFormOutput) {
+    saveSalary(data.amount)
     toast.success("Salário atualizado com sucesso!")
     setOpen(false)
   }

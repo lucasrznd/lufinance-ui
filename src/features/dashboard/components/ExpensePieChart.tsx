@@ -7,6 +7,11 @@ interface ExpensePieChartProps {
   data: CategoryChartData[]
 }
 
+function formatTooltipValue(value: unknown) {
+  const rawValue = Array.isArray(value) ? value[0] : value
+  return formatCurrency(Number(rawValue ?? 0))
+}
+
 export function ExpensePieChart({ data }: ExpensePieChartProps) {
   if (data.length === 0) {
     return (
@@ -47,7 +52,7 @@ export function ExpensePieChart({ data }: ExpensePieChartProps) {
               ))}
             </Pie>
             <Tooltip
-              formatter={(value: number) => formatCurrency(value)}
+              formatter={formatTooltipValue}
               contentStyle={{
                 background: "var(--card)",
                 border: "1px solid var(--border)",

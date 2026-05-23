@@ -16,6 +16,11 @@ interface MonthlyBarChartProps {
   data: MonthlyChartData[]
 }
 
+function formatTooltipValue(value: unknown) {
+  const rawValue = Array.isArray(value) ? value[0] : value
+  return formatCurrency(Number(rawValue ?? 0))
+}
+
 export function MonthlyBarChart({ data }: MonthlyBarChartProps) {
   return (
     <Card>
@@ -43,7 +48,7 @@ export function MonthlyBarChart({ data }: MonthlyBarChartProps) {
               }
             />
             <Tooltip
-              formatter={(value: number) => formatCurrency(value)}
+              formatter={formatTooltipValue}
               contentStyle={{
                 background: "var(--card)",
                 border: "1px solid var(--border)",

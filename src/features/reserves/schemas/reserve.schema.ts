@@ -23,3 +23,4 @@ export const reserveStorageSchema = z.array(
 )
 
 export type ReserveFormValues = z.input<typeof reserveFormSchema>
+export type ReserveFormOutput = z.output<typeof reserveFormSchema>
