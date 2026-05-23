@@ -4,10 +4,10 @@ import {
   Wallet,
   PiggyBank,
   Receipt,
-  TrendingUp,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useSidebar } from "@/shared/context/SidebarContext"
+import LogoSidebar from "@/assets/logo_sidebar.svg?react"
 
 const NAV_ITEMS = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
@@ -28,15 +28,35 @@ export function Sidebar() {
     >
       <div
         className={cn(
-          "mb-6 flex items-center gap-2 px-2",
-          collapsed && "justify-center px-0"
+          "mb-6 flex items-center px-2",
+          collapsed ? "justify-center px-0" : "gap-2"
         )}
       >
-        <TrendingUp className="size-5 shrink-0 text-emerald-500" />
-        {!collapsed && (
-          <span className="text-base font-semibold text-sidebar-foreground">
-            LuFinance
-          </span>
+        {collapsed ? (
+          /* Collapsed: exibe apenas o mark "Lu" via viewBox recortado */
+          <LogoSidebar
+            width={undefined}
+            height={undefined}
+            viewBox="5 10 165 145"
+            className="size-8"
+            aria-label="LuFinance"
+            role="img"
+          />
+        ) : (
+          /* Expanded: logo completa com override de cor para dark mode */
+          <LogoSidebar
+            width={undefined}
+            height={undefined}
+            className={cn(
+              "h-7 w-auto",
+              // Texto principal (#06132d) → foreground em dark mode
+              "[&>g:nth-child(2)>g:nth-child(1)_path]:dark:fill-foreground",
+              // Texto secundário (#596888) → muted-foreground em dark mode
+              "[&>g:nth-child(2)>g:nth-child(2)_path]:dark:fill-muted-foreground"
+            )}
+            aria-label="LuFinance"
+            role="img"
+          />
         )}
       </div>
 
@@ -50,9 +70,7 @@ export function Sidebar() {
             className={({ isActive }) =>
               cn(
                 "flex items-center rounded-md text-sm font-medium transition-colors",
-                collapsed
-                  ? "justify-center p-2"
-                  : "gap-3 px-3 py-2",
+                collapsed ? "justify-center p-2" : "gap-3 px-3 py-2",
                 isActive
                   ? "bg-sidebar-accent text-sidebar-accent-foreground"
                   : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
